@@ -1,0 +1,448 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.98 0.005 240);
+  --foreground: oklch(0.15 0.02 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.02 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 240);
+  --primary: oklch(0.45 0.15 250);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.01 240);
+  --secondary-foreground: oklch(0.25 0.02 240);
+  --muted: oklch(0.96 0.005 240);
+  --muted-foreground: oklch(0.5 0.02 240);
+  --accent: oklch(0.92 0.02 240);
+  --accent-foreground: oklch(0.25 0.02 240);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.01 240);
+  --input: oklch(0.92 0.01 240);
+  --ring: oklch(0.45 0.15 250);
+  --chart-1: oklch(0.55 0.18 250);
+  --chart-2: oklch(0.6 0.15 160);
+  --chart-3: oklch(0.65 0.18 45);
+  --chart-4: oklch(0.55 0.2 320);
+  --chart-5: oklch(0.6 0.15 80);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.2 0.04 250);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.55 0.18 250);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.28 0.04 250);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.3 0.04 250);
+  --sidebar-ring: oklch(0.55 0.18 250);
+  --success: oklch(0.55 0.18 145);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.7 0.18 70);
+  --warning-foreground: oklch(0.2 0.02 70);
+  --info: oklch(0.55 0.15 220);
+  --info-foreground: oklch(0.99 0 0);
+}
+
+.dark {
+  --background: oklch(0.13 0.02 250);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.17 0.02 250);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.17 0.02 250);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.6 0.18 250);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.22 0.02 250);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.22 0.02 250);
+  --muted-foreground: oklch(0.65 0.02 250);
+  --accent: oklch(0.25 0.03 250);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.28 0.02 250);
+  --input: oklch(0.22 0.02 250);
+  --ring: oklch(0.6 0.18 250);
+  --chart-1: oklch(0.6 0.2 250);
+  --chart-2: oklch(0.65 0.18 160);
+  --chart-3: oklch(0.7 0.2 45);
+  --chart-4: oklch(0.6 0.22 320);
+  --chart-5: oklch(0.65 0.18 80);
+  --sidebar: oklch(0.12 0.02 250);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.6 0.18 250);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.2 0.03 250);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.25 0.02 250);
+  --sidebar-ring: oklch(0.6 0.18 250);
+  --success: oklch(0.6 0.2 145);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.75 0.2 70);
+  --warning-foreground: oklch(0.15 0.02 70);
+  --info: oklch(0.6 0.18 220);
+  --info-foreground: oklch(0.99 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Geist', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Smooth page transitions */
+@layer utilities {
+  .animate-in {
+    animation: animate-in 0.2s ease-out;
+  }
+  
+  .slide-in-from-top-2 {
+    --tw-enter-translate-y: -0.5rem;
+  }
+  
+  .fade-in {
+    animation: fade-in 0.15s ease-out;
+  }
+}
+
+@keyframes animate-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .print-break {
+    page-break-before: always;
+  }
+}
+
+/* Number input without spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Tally-like focus states */
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+}
+
+/* Table row hover effects like Tally */
+table tbody tr:hover {
+  background-color: rgba(245, 158, 11, 0.05);
+}
+
+/* Active menu item accent like Tally */
+.tally-active-item {
+  border-left: 3px solid #f59e0b;
+  background: linear-gradient(to right, rgba(245, 158, 11, 0.1), transparent);
+}
+
+/* Keyboard shortcut hints like Tally */
+.shortcut-hint {
+  font-family: monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #94a3b8;
+  border: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+/* Card hover effects */
+.card-hover:hover {
+  border-color: rgba(245, 158, 11, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Status indicators */
+.status-paid { color: #10b981; }
+.status-partial { color: #f59e0b; }
+.status-unpaid { color: #ef4444; }
+
+/* Amount styling */
+.amount-positive { color: #10b981; }
+.amount-negative { color: #ef4444; }
+.amount-neutral { color: #64748b; }
+
+/* Tally-like button transitions */
+button {
+  transition: all 0.15s ease;
+}
+
+/* Report table styling */
+.report-table th {
+  background: rgba(15, 23, 42, 0.5);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.report-table td {
+  border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+/* Financial year indicator */
+.fy-badge {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0f172a;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* Tally-like data entry grid */
+.tally-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0;
+}
+
+.tally-grid-label {
+  padding: 8px 16px;
+  background: rgba(15, 23, 42, 0.3);
+  border: 1px solid rgba(51, 65, 85, 0.3);
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tally-grid-value {
+  padding: 8px 16px;
+  background: rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(51, 65, 85, 0.3);
+  border-left: none;
+}
+
+/* Tally voucher entry styling */
+.voucher-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+.voucher-row:hover {
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.voucher-cell {
+  padding: 10px 12px;
+  border-right: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+.voucher-cell:last-child {
+  border-right: none;
+}
+
+/* Tally amount column alignment */
+.amount-dr {
+  text-align: right;
+  color: #10b981;
+}
+
+.amount-cr {
+  text-align: right;
+  color: #ef4444;
+}
+
+/* Tally-style input fields */
+.tally-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed rgba(51, 65, 85, 0.5);
+  padding: 4px 8px;
+  width: 100%;
+  transition: all 0.15s;
+}
+
+.tally-input:focus {
+  border-bottom-color: #f59e0b;
+  outline: none;
+  background: rgba(245, 158, 11, 0.05);
+}
+
+/* Function bar styling */
+.function-bar {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+}
+
+/* Tally menu item styling */
+.tally-menu-item {
+  padding: 8px 16px;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+}
+
+.tally-menu-item:hover {
+  background: rgba(245, 158, 11, 0.1);
+  border-left-color: rgba(245, 158, 11, 0.5);
+}
+
+.tally-menu-item.active {
+  background: rgba(245, 158, 11, 0.15);
+  border-left-color: #f59e0b;
+}
+
+/* Ledger statement styling */
+.ledger-row {
+  display: grid;
+  grid-template-columns: 100px 2fr 1fr 1fr 1fr;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.2);
+}
+
+.ledger-row:hover {
+  background: rgba(245, 158, 11, 0.03);
+}
+
+/* Report header styling */
+.report-header {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.6) 100%);
+  border-bottom: 2px solid #f59e0b;
+  padding: 16px;
+  text-align: center;
+}
+
+/* Balance display */
+.balance-dr {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.balance-cr {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* Print optimizations */
+@media print {
+  .function-bar,
+  .sidebar,
+  .top-bar {
+    display: none !important;
+  }
+  
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .report-header {
+    background: white !important;
+    color: black !important;
+    border-bottom: 2px solid black !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .function-bar {
+    font-size: 8px;
+  }
+  
+  .top-bar {
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+}
